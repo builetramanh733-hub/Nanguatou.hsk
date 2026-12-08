@@ -1,0 +1,1816 @@
+<!-- HSK Ôn Tập — Vietnamese learners of Chinese, Bài 1-7 -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Ôn Tập Tiếng Trung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+
+<style>
+/* ── Design Tokens ── */
+:root {
+  /* Vibrant, fun palette for language learners */
+  --bg: #fff0f5;
+  --surface: #ffffff;
+  --surface2: #ffe4ee;
+  --border: #f9b8d0;
+  --fg: #3a1228;
+  --fg2: #7a3a56;
+  --fg3: #c48aaa;
+  --accent: #e8477a;        /* hồng đậm */
+  --accent2: #d63384;       /* hồng đậm hơn */
+  --accent-light: #fce4ee;
+  --gold: #e06090;
+  --gold-light: #fde8f2;
+  --green: #c2185b;
+  --green-light: #fce4ee;
+  --purple: #ad1457;
+  --purple-light: #fce4ee;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(37,99,235,.1), 0 6px 20px rgba(37,99,235,.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1629;
+    --surface: #1a2340;
+    --surface2: #232f52;
+    --border: #2d3f6e;
+    --fg: #e8eeff;
+    --fg2: #9aaad8;
+    --fg3: #5a6fa8;
+    --accent: #f472b6;
+    --accent2: #60a5fa;
+    --accent-light: #3d1030;
+    --gold: #fbbf24;
+    --gold-light: #2d1f05;
+    --green: #34d399;
+    --green-light: #064e3b;
+    --purple: #a78bfa;
+    --purple-light: #2e1065;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1629;
+  --surface: #1a2340;
+  --surface2: #232f52;
+  --border: #2d3f6e;
+  --fg: #e8eeff;
+  --fg2: #9aaad8;
+  --fg3: #5a6fa8;
+  --accent: #f472b6;
+  --accent2: #60a5fa;
+  --accent-light: #3d1030;
+  --gold: #fbbf24;
+  --gold-light: #2d1f05;
+  --green: #34d399;
+  --green-light: #064e3b;
+  --purple: #a78bfa;
+  --purple-light: #2e1065;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { height: 100%; font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--fg); font-size: 17px; line-height: 1.65 }
+
+/* App Shell */
+.app { display: flex; flex-direction: column; height: 100%; }
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px);
+  background: var(--surface); border-bottom: 2px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 max(20px, env(safe-area-inset-left, 0px));
+  height: 62px; z-index: 100; flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(37,99,235,.08);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 101; background: var(--surface) }
+.topbar-logo { font-size: 1.3rem; font-weight: 700; color: var(--accent); letter-spacing: -.5px; white-space: nowrap }
+.topbar-logo span { color: var(--fg) }
+.topbar-role {
+  margin-left: auto; display: flex; gap: 6px; align-items: center;
+}
+.role-btn {
+  padding: 5px 14px; border-radius: 20px; font-size: .78rem; font-weight: 600;
+  border: 1.5px solid var(--border); background: var(--surface2); color: var(--fg2);
+  cursor: pointer; transition: all .15s;
+}
+.role-btn.active { background: var(--accent); color: #fff; border-color: var(--accent) }
+.role-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent) }
+
+.main { display: flex; flex: 1; overflow: hidden; }
+
+/* Sidebar */
+.sidebar {
+  width: 240px; flex-shrink: 0;
+  background: var(--surface);
+  border-right: 2px solid var(--border);
+  overflow-y: auto; padding: 16px 12px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.sidebar-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--fg3); padding: 12px 8px 6px }
+.bai-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: 10px;
+  cursor: pointer; transition: all .12s; border: none; background: none;
+  text-align: left; width: 100%; color: var(--fg); font-size: .95rem; font-family: inherit;
+}
+.bai-btn:hover { background: var(--surface2); transform: translateX(2px) }
+.bai-btn.active { background: var(--accent-light); color: var(--accent); font-weight: 700 }
+.bai-num {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 700; color: var(--fg2); flex-shrink: 0;
+}
+.bai-btn.active .bai-num { background: var(--accent); color: #fff }
+.bai-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .88rem }
+.bai-prog { font-size: .72rem; color: var(--fg3); font-variant-numeric: tabular-nums }
+
+/* Content */
+.content { flex: 1; overflow-y: auto; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)) }
+
+/* Lesson header */
+.lesson-header { margin-bottom: 28px }
+.lesson-eyebrow { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 6px }
+.lesson-title { font-size: 1.75rem; font-weight: 700; line-height: 1.2; text-wrap: balance }
+.lesson-sub { font-size: 1rem; color: var(--fg2); margin-top: 6px }
+
+/* Mode tabs */
+.mode-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap }
+.mode-tab {
+  padding: 9px 20px; border-radius: 24px; font-size: .9rem; font-weight: 600;
+  border: 2px solid var(--border); cursor: pointer; transition: all .15s;
+  background: var(--surface); color: var(--fg2); font-family: inherit;
+}
+.mode-tab.active { background: var(--accent2); color: #fff; border-color: var(--accent2); box-shadow: 0 4px 12px rgba(37,99,235,.3) }
+.mode-tab:hover:not(.active) { border-color: var(--accent2); color: var(--accent2); background: var(--surface2) }
+
+/* Stats strip */
+.stats-strip { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap }
+.stat-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 6px 14px; font-size: .82rem;
+}
+.stat-num { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent) }
+.stat-lbl { color: var(--fg2) }
+
+/* Flashcard */
+.flashcard-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px }
+.flashcard-container { perspective: 1000px; width: 100%; max-width: 480px; height: 300px; cursor: pointer }
+.flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.4,0,.2,1) }
+.flashcard.flipped { transform: rotateY(180deg) }
+.card-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  background: var(--surface); border: 2px solid var(--border); border-radius: 20px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 28px;
+}
+.card-face.back { transform: rotateY(180deg) }
+.card-hanzi { font-family: 'Noto Sans SC', sans-serif; font-size: 4rem; font-weight: 700; line-height: 1 }
+.card-pinyin { color: var(--accent); font-size: 1.3rem; font-weight: 600; letter-spacing: .5px }
+.card-viet { font-size: 1.25rem; color: var(--fg2); font-weight: 500 }
+.card-hanviet { font-size: .88rem; color: var(--fg3); font-style: italic }
+.card-loai { font-size: .78rem; background: var(--gold-light); color: var(--gold); font-weight: 700; padding: 3px 12px; border-radius: 12px }
+.card-hint { font-size: .82rem; color: var(--fg3); position: absolute; bottom: 14px }
+.card-nav { display: flex; align-items: center; gap: 20px }
+.nav-btn {
+  width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--border);
+  background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; transition: all .12s; color: var(--fg); font-family: inherit;
+}
+.nav-btn:hover { background: var(--surface2); border-color: var(--accent2); color: var(--accent2) }
+.nav-btn:disabled { opacity: .3; cursor: default }
+.card-counter { font-size: .9rem; color: var(--fg2); font-variant-numeric: tabular-nums }
+.know-btns { display: flex; gap: 12px }
+.know-btn {
+  padding: 11px 28px; border-radius: 24px; font-size: .95rem; font-weight: 700;
+  border: none; cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.know-btn.yes { background: var(--green-light); color: var(--green); border: 2px solid var(--green) }
+.know-btn.yes:hover { background: var(--green); color: #fff; transform: scale(1.05) }
+.know-btn.no  { background: var(--accent-light); color: var(--accent); border: 2px solid var(--accent) }
+.know-btn.no:hover  { background: var(--accent); color: #fff; transform: scale(1.05) }
+
+/* Multiple choice */
+.mc-wrap { display: flex; flex-direction: column; gap: 22px; max-width: 580px }
+.mc-question {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 16px;
+  padding: 22px 24px; box-shadow: var(--shadow);
+}
+.mc-q-num { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); margin-bottom: 8px }
+.mc-q-text { font-size: 1.05rem; color: var(--fg); margin-bottom: 16px; line-height: 1.6 }
+.mc-q-hanzi { font-family: 'Noto Sans SC', sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--fg); display: block; margin-bottom: 4px }
+.mc-opts { display: flex; flex-direction: column; gap: 8px }
+.mc-opt {
+  padding: 12px 18px; border-radius: 10px; cursor: pointer;
+  border: 2px solid var(--border); background: var(--surface2);
+  font-size: .95rem; transition: all .15s; display: flex; align-items: center; gap: 12px;
+  font-weight: 500;
+}
+.mc-opt:hover { border-color: var(--accent2); background: #eff6ff; transform: translateX(3px) }
+.mc-opt.selected-correct { border-color: var(--green); background: var(--green-light); color: var(--green) }
+.mc-opt.selected-wrong { border-color: var(--accent); background: var(--accent-light); color: var(--accent) }
+.mc-opt.reveal-correct { border-color: var(--green); background: var(--green-light); color: var(--green) }
+.mc-opt.disabled { pointer-events: none }
+.mc-opt-key { width: 28px; height: 28px; border-radius: 8px; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; flex-shrink: 0 }
+.mc-opt.selected-correct .mc-opt-key,
+.mc-opt.reveal-correct .mc-opt-key { background: var(--green); color: #fff }
+.mc-opt.selected-wrong .mc-opt-key { background: var(--accent); color: #fff }
+.mc-explain { font-size: .88rem; color: var(--fg2); margin-top: 12px; padding: 10px 14px; background: var(--surface2); border-radius: 8px; border-left: 3px solid var(--accent2) }
+
+/* Fill blank */
+.fill-wrap { display: flex; flex-direction: column; gap: 18px; max-width: 600px }
+.fill-item {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 16px;
+  padding: 20px 24px; box-shadow: var(--shadow);
+}
+.fill-num { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); margin-bottom: 10px }
+.fill-sentence { font-family: 'Noto Sans SC', sans-serif; font-size: 1.25rem; line-height: 2; color: var(--fg); margin-bottom: 10px }
+.fill-input {
+  padding: 8px 16px; border-radius: 10px; border: 2px solid var(--border);
+  background: var(--surface2); font-family: 'Be Vietnam Pro', sans-serif; font-size: 1.05rem;
+  color: var(--fg); width: 170px; transition: border .15s; outline: none;
+}
+.fill-input:focus { border-color: var(--accent2); background: #eff6ff }
+.fill-input.correct { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 600 }
+.fill-input.wrong { border-color: var(--accent); background: var(--accent-light); color: var(--accent) }
+.fill-fb { font-size: .9rem; margin-top: 8px; color: var(--fg2) }
+.fill-fb .ans { color: var(--green); font-weight: 700 }
+
+/* Matching */
+.match-wrap { max-width: 580px }
+.match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-bottom: 24px }
+.match-item {
+  padding: 14px 18px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--border); background: var(--surface);
+  font-size: 1rem; font-weight: 500; transition: all .15s; text-align: center; min-height: 60px;
+  display: flex; align-items: center; justify-content: center;
+}
+.match-item:hover { border-color: var(--accent2); background: #eff6ff; transform: scale(1.03) }
+.match-item.selected { border-color: var(--accent2); background: #dbeafe; color: var(--accent2); font-weight: 700; transform: scale(1.04); box-shadow: 0 4px 14px rgba(37,99,235,.2) }
+.match-item.matched { border-color: var(--green); background: var(--green-light); color: var(--green); pointer-events: none; font-weight: 700 }
+.match-item.wrong-flash { border-color: var(--accent); background: var(--accent-light); animation: shake .3s }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.match-hanzi { font-family: 'Noto Sans SC', sans-serif; font-size: 1.3rem; font-weight: 600 }
+.match-score { font-size: .95rem; color: var(--fg2) }
+
+/* Vocab table */
+.vocab-table { width: 100%; border-collapse: collapse; margin-top: 4px }
+.vocab-table th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; color: var(--fg3); font-weight: 600; padding: 6px 12px; border-bottom: 1.5px solid var(--border) }
+.vocab-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: .88rem; vertical-align: middle }
+.vocab-table tr:hover td { background: var(--surface2) }
+.hanzi-cell { font-family: 'Noto Sans SC', sans-serif; font-size: 1.1rem; font-weight: 500 }
+.pinyin-cell { color: var(--accent); font-size: .85rem }
+.loai-badge { font-size: .68rem; background: var(--surface2); color: var(--gold); padding: 2px 8px; border-radius: 10px; font-weight: 600; white-space: nowrap }
+
+/* Summary / complete */
+.complete-box {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 36px 32px; text-align: center; box-shadow: var(--shadow); max-width: 420px; margin: 0 auto;
+}
+.complete-icon { font-size: 3rem; margin-bottom: 12px }
+.complete-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 6px }
+.complete-sub { color: var(--fg2); font-size: .9rem; margin-bottom: 24px }
+.complete-stats { display: flex; gap: 20px; justify-content: center; margin-bottom: 24px }
+.cs-num { font-size: 2rem; font-weight: 700; display: block; color: var(--accent) }
+.cs-lbl { font-size: .75rem; color: var(--fg3) }
+.btn { padding: 10px 24px; border-radius: 20px; font-weight: 600; border: none; cursor: pointer; font-family: inherit; font-size: .9rem; transition: all .15s }
+.btn-primary { background: var(--accent); color: #fff }
+.btn-primary:hover { opacity: .88 }
+.btn-sec { background: var(--surface2); color: var(--fg) }
+.btn-sec:hover { background: var(--border) }
+
+/* Teacher dashboard */
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px }
+.dash-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow) }
+.dash-card-num { font-size: 2.4rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1 }
+.dash-card-lbl { font-size: .8rem; color: var(--fg2); margin-top: 4px }
+.dash-section { margin-bottom: 28px }
+.dash-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border) }
+.heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px }
+.heat-cell {
+  aspect-ratio: 1; border-radius: 4px; background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .6rem; font-weight: 700; color: transparent;
+  transition: background .15s;
+}
+.heat-cell[data-v="1"] { background: #d4f4e3; color: var(--green) }
+.heat-cell[data-v="2"] { background: #a3e9c6; color: var(--green) }
+.heat-cell[data-v="3"] { background: #62d4a0; color: #fff }
+.heat-cell[data-v="4"] { background: var(--green); color: #fff }
+.weak-word { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border) }
+.weak-hanzi { font-family: 'Noto Sans SC', sans-serif; font-size: 1.1rem; font-weight: 500; min-width: 50px }
+.weak-bar-wrap { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden }
+.weak-bar { height: 100%; background: var(--accent); border-radius: 4px; transition: width .4s }
+.weak-pct { font-size: .78rem; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 36px; text-align: right; font-weight: 600 }
+
+/* Progress bar */
+.prog-bar-wrap { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; margin-bottom: 20px }
+.prog-bar { height: 100%; background: var(--accent); border-radius: 3px; transition: width .4s }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .sidebar { width: 56px; padding: 12px 6px }
+  .bai-title, .bai-prog, .sidebar-label { display: none }
+  .bai-num { margin: 0 auto }
+  .bai-btn { justify-content: center; padding: 8px }
+  .content { padding: 16px max(12px, env(safe-area-inset-right, 0px)) 32px max(12px, env(safe-area-inset-left, 0px)) }
+  .dash-card-num { font-size: 1.8rem }
+}
+
+/* Utility */
+.hidden { display: none !important }
+.flex { display: flex }
+.gap-10 { gap: 10px }
+.gap-16 { gap: 16px }
+.mt-8 { margin-top: 8px }
+.mt-16 { margin-top: 16px }
+.mt-24 { margin-top: 24px }
+.text-sm { font-size: .82rem }
+.text-muted { color: var(--fg2) }
+.text-accent { color: var(--accent) }
+.font-bold { font-weight: 700 }
+
+/* Pinyin toggle chip */
+.py-toggle {
+  display: flex; align-items: center; gap: 6px; margin-left: 12px;
+  font-size: .78rem; color: var(--fg2); cursor: pointer; user-select: none;
+}
+.py-toggle-track {
+  width: 36px; height: 20px; border-radius: 10px; background: var(--border);
+  position: relative; transition: background .2s; flex-shrink: 0;
+}
+.py-toggle-track.on { background: var(--accent2) }
+.py-toggle-thumb {
+  position: absolute; top: 3px; left: 3px; width: 14px; height: 14px;
+  border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+.py-toggle-track.on .py-toggle-thumb { left: 19px }
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-box {
+  background: var(--surface); border-radius: 16px; padding: 32px 28px;
+  max-width: 380px; width: 100%; box-shadow: 0 8px 40px rgba(0,0,0,.2);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.modal-title { font-size: 1.3rem; font-weight: 700 }
+.modal-sub { font-size: .88rem; color: var(--fg2); margin-top: -8px }
+.modal-input {
+  padding: 11px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--surface2); font-size: 1rem; color: var(--fg); font-family: inherit;
+  outline: none; transition: border .15s; width: 100%;
+}
+.modal-input:focus { border-color: var(--accent2) }
+.modal-err { font-size: .82rem; color: var(--accent); margin-top: -8px }
+
+/* Student name badge in topbar */
+.student-badge {
+  font-size: .78rem; color: var(--fg2); background: var(--surface2);
+  border: 1px solid var(--border); border-radius: 20px; padding: 3px 12px;
+  cursor: pointer; white-space: nowrap; max-width: 120px; overflow: hidden;
+  text-overflow: ellipsis;
+}
+.student-badge:hover { border-color: var(--accent2); color: var(--accent2) }
+</style>
+
+<div class="app">
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-logo" onclick="logoClick()" style="cursor:default" title="">汉语<span> Ôn Tập</span></div>
+    <div style="font-size:.78rem;color:var(--fg2);margin-left:8px" id="currentBaiLabel">— Chọn bài bên trái</div>
+    <div class="topbar-role">
+      <!-- Pinyin toggle -->
+      <label class="py-toggle" title="Chế độ Pinyin / Chữ Hán" onclick="togglePinyinMode()">
+        <span id="pyToggleLabel">拼音</span>
+        <div class="py-toggle-track" id="pyTrack"><div class="py-toggle-thumb"></div></div>
+      </label>
+      <!-- Student name badge -->
+      <span class="student-badge" id="studentBadge" onclick="promptChangeName()" title="Nhấn để đổi tên">👤 …</span>
+    </div>
+  </header>
+  <!-- Name entry modal -->
+  <div class="modal-overlay hidden" id="nameModal">
+    <div class="modal-box">
+      <div class="modal-title">👋 Chào mừng!</div>
+      <div class="modal-sub">Nhập tên của bạn để theo dõi tiến trình học tập.</div>
+      <input class="modal-input" type="text" id="nameInput" placeholder="Tên của bạn…" maxlength="40" autocomplete="off">
+      <div class="modal-err hidden" id="nameErr">Vui lòng nhập tên!</div>
+      <button class="btn btn-primary" onclick="saveName()">Bắt đầu học 🚀</button>
+    </div>
+  </div>
+  <!-- Teacher PIN modal -->
+  <div class="modal-overlay hidden" id="pinModal">
+    <div class="modal-box">
+      <div class="modal-title">🔐 Giáo viên</div>
+      <div class="modal-sub">Nhập mã PIN để vào trang quản lý.</div>
+      <input class="modal-input" type="password" id="pinInput" placeholder="PIN…" maxlength="10" autocomplete="off" onkeydown="if(event.key==='Enter')checkPin()">
+      <div class="modal-err hidden" id="pinErr">PIN không đúng. Thử lại!</div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-primary" onclick="checkPin()">Xác nhận</button>
+        <button class="btn btn-sec" onclick="closePinModal()">Huỷ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-label">Bài học</div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="content" id="mainContent">
+      <!-- Welcome / empty state -->
+      <div id="welcomeView" style="display:flex;flex-direction:column;align-items:center;padding:60px 16px;text-align:center;gap:16px">
+        <div style="font-size:4rem">🀄</div>
+        <div style="font-size:1.6rem;font-weight:700">Chào mừng bạn!</div>
+        <div style="color:var(--fg2);max-width:360px;line-height:1.7">Chọn một bài học ở thanh bên trái để bắt đầu ôn tập từ vựng và ngữ pháp tiếng Trung.</div>
+        <div style="font-size:.8rem;color:var(--fg3);margin-top:8px">Bài 1 → 7 • Từ vựng HSK cơ bản</div>
+      </div>
+
+      <!-- Student: lesson view -->
+      <div id="studentView" class="hidden">
+        <div class="lesson-header">
+          <div class="lesson-eyebrow" id="lvEyebrow"></div>
+          <div class="lesson-title" id="lvTitle"></div>
+          <div class="lesson-sub" id="lvSub"></div>
+        </div>
+        <div class="stats-strip" id="statsStrip"></div>
+        <div class="mode-tabs" id="modeTabs"></div>
+        <div class="prog-bar-wrap" id="progBarWrap" style="display:none"><div class="prog-bar" id="progBar" style="width:0%"></div></div>
+        <div id="modeContent"></div>
+      </div>
+
+      <!-- Teacher dashboard -->
+      <div id="teacherView" class="hidden">
+        <div class="lesson-header">
+          <div class="lesson-eyebrow">Dashboard</div>
+          <div class="lesson-title">Theo dõi học viên</div>
+          <div class="lesson-sub">Tổng hợp tiến độ, lỗi sai và điểm yếu của lớp</div>
+        </div>
+        <div class="dash-grid" id="dashOverview"></div>
+        <div class="dash-section" id="dashDetails"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA — Vocabulary from PPTX Bài 1-7
+   ============================================================ */
+const BAI = [
+  {
+    id: 1,
+    title: 'Bài 1',
+    subtitle: '你们好！',
+    topic: 'Chào hỏi & Giới thiệu',
+    grammar: ['Cấu trúc 我叫… (Tôi tên là…)', 'Cấu trúc 我是…人 (Tôi là người…)', '你好！/ 你好吗？'],
+    vocab: [
+      { hz: '你', py: 'nǐ', viet: 'Bạn (ngôi 2 thân mật)', loai: 'Đại từ', hv: 'Nhĩ' },
+      { hz: '您', py: 'nín', viet: 'Bạn (ngôi 2 kính ngữ)', loai: 'Đại từ', hv: 'Nhân' },
+      { hz: '好', py: 'hǎo', viet: 'Tốt, khoẻ, xin chào', loai: 'Tính từ', hv: 'Hảo' },
+      { hz: '我', py: 'wǒ', viet: 'Tôi, mình', loai: 'Đại từ', hv: 'Ngã' },
+      { hz: '叫', py: 'jiào', viet: 'Tên là, gọi là', loai: 'Động từ', hv: 'Khiếu' },
+      { hz: '吗', py: 'ma', viet: 'Trợ từ nghi vấn', loai: 'Trợ từ', hv: 'Ma' },
+      { hz: '是', py: 'shì', viet: 'Là (động từ nối)', loai: 'Động từ', hv: 'Thị' },
+      { hz: '人', py: 'rén', viet: 'Người', loai: 'Danh từ', hv: 'Nhân' },
+      { hz: '再见', py: 'zàijiàn', viet: 'Tạm biệt', loai: 'Cụm cố định', hv: 'Tái kiến' },
+      { hz: '老师', py: 'lǎoshī', viet: 'Giáo viên, thầy/cô', loai: 'Danh từ', hv: 'Lão sư' },
+      { hz: '同学', py: 'tóngxué', viet: 'Bạn học, cùng lớp', loai: 'Danh từ', hv: 'Đồng học' },
+      { hz: '们', py: 'men', viet: 'Hậu tố số nhiều (các, những)', loai: 'Hậu tố', hv: 'Môn' },
+    ],
+    mc: [
+      { q: '你好吗？\n(Bạn có khoẻ không?)', opts: ['我叫李明', '我很好，谢谢', '我是越南人', '再见'], optspy: ['wǒ jiào Lǐ Míng', 'wǒ hěn hǎo, xièxie', 'wǒ shì Yuènán rén', 'zàijiàn'], ans: 1 },
+      { q: '— ___ 是老师吗？\n— 是的，我是老师。', opts: ['我', '你', '他', '叫'], optspy: ['wǒ', 'nǐ', 'tā', 'jiào'], ans: 1 },
+      { q: '"您好" thường dùng khi nào?', opts: ['Với bạn bè thân', 'Với người lớn tuổi/kính trọng', 'Với trẻ em', 'Khi tạm biệt'], ans: 1 },
+      { q: '我___ 李明。', opts: ['是', '叫', '好', '吗'], optspy: ['shì', 'jiào', 'hǎo', 'ma'], ans: 1 },
+    ],
+    fill: [
+      { s: '你___？(Bạn tên là gì?)', blank: '叫什么' },
+      { s: '我___越南人。', blank: '是' },
+      { s: '老师___，同学___！', blank: '好 / 好' },
+      { s: '明天见！— ___！', blank: '再见' },
+    ],
+    match: [
+      { hz: '你好', viet: 'Xin chào' },
+      { hz: '再见', viet: 'Tạm biệt' },
+      { hz: '老师', viet: 'Giáo viên' },
+      { hz: '同学', viet: 'Bạn học' },
+      { hz: '叫', viet: 'Tên là / gọi là' },
+      { hz: '吗', viet: 'Trợ từ nghi vấn' },
+    ]
+  },
+  {
+    id: 2,
+    title: 'Bài 2',
+    subtitle: '我是越南人',
+    topic: 'Quốc tịch & Giới thiệu',
+    grammar: ['这是谁？(Đây là ai?)', '也 — cũng', 'Cấu trúc A的B (của)'],
+    vocab: [
+      { hz: '这', py: 'zhè', viet: 'Này, đây', loai: 'Đại từ', hv: 'Giá' },
+      { hz: '谁', py: 'shéi', viet: 'Ai', loai: 'Đại từ nghi vấn', hv: 'Thùy' },
+      { hz: '他', py: 'tā', viet: 'Anh ấy, ông ấy (nam)', loai: 'Đại từ', hv: 'Tha' },
+      { hz: '她', py: 'tā', viet: 'Cô ấy, bà ấy (nữ)', loai: 'Đại từ', hv: 'Tha' },
+      { hz: '也', py: 'yě', viet: 'Cũng', loai: 'Phó từ', hv: 'Dã' },
+      { hz: '的', py: 'de', viet: 'Của (kết cấu sở hữu)', loai: 'Trợ từ', hv: 'Đích' },
+      { hz: '朋友', py: 'péngyou', viet: 'Bạn bè', loai: 'Danh từ', hv: 'Bằng hữu' },
+      { hz: '很', py: 'hěn', viet: 'Rất', loai: 'Phó từ', hv: 'Ngận' },
+      { hz: '高兴', py: 'gāoxìng', viet: 'Vui mừng, hân hoan', loai: 'Tính từ', hv: 'Cao hứng' },
+      { hz: '认识', py: 'rènshi', viet: 'Quen biết, nhận ra', loai: 'Động từ', hv: 'Nhận thức' },
+      { hz: '哪', py: 'nǎ', viet: 'Nào, đâu', loai: 'Đại từ nghi vấn', hv: 'Na' },
+      { hz: '国', py: 'guó', viet: 'Nước, quốc gia', loai: 'Danh từ', hv: 'Quốc' },
+      { hz: '中国', py: 'Zhōngguó', viet: 'Trung Quốc', loai: 'Danh từ riêng', hv: 'Trung Quốc' },
+      { hz: '越南', py: 'Yuènán', viet: 'Việt Nam', loai: 'Danh từ riêng', hv: 'Việt Nam' },
+    ],
+    mc: [
+      { q: '这___谁？', opts: ['的', '是', '也', '很'], optspy: ['de', 'shì', 'yě', 'hěn'], ans: 1 },
+      { q: '她___是老师。(Cô ấy cũng là giáo viên)', opts: ['的', '很', '也', '认识'], optspy: ['de', 'hěn', 'yě', 'rènshi'], ans: 2 },
+      { q: '"认识你很高兴" nghĩa là gì?', opts: ['Tôi biết anh rồi', 'Rất vui được biết bạn', 'Bạn của tôi rất vui', 'Tôi là người quen của bạn'], ans: 1 },
+      { q: '这是我___朋友李明。', opts: ['很', '也', '的', '是'], optspy: ['hěn', 'yě', 'de', 'shì'], ans: 2 },
+    ],
+    fill: [
+      { s: '她___中国人，___是学生。', blank: '是 / 也' },
+      { s: '认识___很高兴！', blank: '你' },
+      { s: '他是___国人？(Anh ấy là người nước nào?)', blank: '哪' },
+      { s: '这是我___朋友。', blank: '的' },
+    ],
+    match: [
+      { hz: '朋友', viet: 'Bạn bè' },
+      { hz: '高兴', viet: 'Vui mừng' },
+      { hz: '认识', viet: 'Quen biết' },
+      { hz: '也', viet: 'Cũng' },
+      { hz: '的', viet: 'Của' },
+      { hz: '哪国', viet: 'Nước nào' },
+    ]
+  },
+  {
+    id: 3,
+    title: 'Bài 3',
+    subtitle: '你做什么工作？',
+    topic: 'Nghề nghiệp & Cuộc sống',
+    grammar: ['一名 + nghề nghiệp', 'A呢？(Còn A thì sao?)', '最近 — gần đây'],
+    vocab: [
+      { hz: '做', py: 'zuò', viet: 'Làm, thực hiện', loai: 'Động từ', hv: 'Tố' },
+      { hz: '工作', py: 'gōngzuò', viet: 'Công việc / Làm việc', loai: 'Danh/Động từ', hv: 'Công tác' },
+      { hz: '现在', py: 'xiànzài', viet: 'Bây giờ, hiện tại', loai: 'Danh từ', hv: 'Hiện tại' },
+      { hz: '名', py: 'míng', viet: 'Lượng từ cho người có địa vị', loai: 'Lượng từ', hv: 'Danh' },
+      { hz: '律师', py: 'lǜshī', viet: 'Luật sư', loai: 'Danh từ', hv: 'Luật sư' },
+      { hz: '呢', py: 'ne', viet: 'Trợ từ hỏi ngược (còn…thì sao?)', loai: 'Trợ từ', hv: 'Ni' },
+      { hz: '会计', py: 'kuàijì', viet: 'Kế toán', loai: 'Danh từ', hv: 'Hội kế' },
+      { hz: '爸爸', py: 'bàba', viet: 'Bố, ba', loai: 'Danh từ', hv: 'Ba ba' },
+      { hz: '妈妈', py: 'māma', viet: 'Mẹ, má', loai: 'Danh từ', hv: 'Ma ma' },
+      { hz: '都', py: 'dōu', viet: 'Đều, cả', loai: 'Phó từ', hv: 'Đô' },
+      { hz: '最近', py: 'zuìjìn', viet: 'Gần đây, dạo này', loai: 'Danh từ', hv: 'Tối cận' },
+      { hz: '还', py: 'hái', viet: 'Vẫn, còn', loai: 'Phó từ', hv: 'Hoàn' },
+      { hz: '忙', py: 'máng', viet: 'Bận', loai: 'Tính từ', hv: 'Mang' },
+    ],
+    mc: [
+      { q: '你___什么工作？', opts: ['是', '做', '有', '叫'], optspy: ['shì', 'zuò', 'yǒu', 'jiào'], ans: 1 },
+      { q: '我是___律师。(Tôi là một luật sư)', opts: ['的', '一名', '很', '最近'], optspy: ['de', 'yī míng', 'hěn', 'zuìjìn'], ans: 1 },
+      { q: '"你呢？" có nghĩa là gì?', opts: ['Bạn là ai?', 'Còn bạn thì sao?', 'Bạn ở đâu?', 'Bạn làm gì?'], ans: 1 },
+      { q: '爸爸___妈妈___是老师。(Cả bố lẫn mẹ đều là giáo viên)', opts: ['和/也', '都/也', '和/都', '都/很'], optspy: ['hé/yě', 'dōu/yě', 'hé/dōu', 'dōu/hěn'], ans: 2 },
+    ],
+    fill: [
+      { s: '她___一名会计。', blank: '是' },
+      { s: '最近你___忙吗？(Dạo này bạn có bận không?)', blank: '还' },
+      { s: '你做什么___？', blank: '工作' },
+      { s: '我爸爸___妈妈___是老师。', blank: '和 / 都' },
+    ],
+    match: [
+      { hz: '律师', viet: 'Luật sư' },
+      { hz: '会计', viet: 'Kế toán' },
+      { hz: '都', viet: 'Đều, cả' },
+      { hz: '忙', viet: 'Bận' },
+      { hz: '最近', viet: 'Gần đây' },
+      { hz: '还', viet: 'Vẫn / còn' },
+    ]
+  },
+  {
+    id: 4,
+    title: 'Bài 4',
+    subtitle: '你家有几口人？',
+    topic: 'Gia đình & Số đếm',
+    grammar: ['有 / 没有 — có / không có', '几口人？ — Mấy người?', '多大？— Bao nhiêu tuổi?'],
+    vocab: [
+      { hz: '有', py: 'yǒu', viet: 'Có', loai: 'Động từ', hv: 'Hữu' },
+      { hz: '没有', py: 'méiyǒu', viet: 'Không có', loai: 'Động từ', hv: 'Một hữu' },
+      { hz: '个', py: 'gè', viet: 'Cái, con (lượng từ chung)', loai: 'Lượng từ', hv: 'Cá' },
+      { hz: '哥哥', py: 'gēge', viet: 'Anh trai', loai: 'Danh từ', hv: 'Ca ca' },
+      { hz: '姐姐', py: 'jiějie', viet: 'Chị gái', loai: 'Danh từ', hv: 'Tỷ tỷ' },
+      { hz: '和', py: 'hé', viet: 'Và', loai: 'Liên từ', hv: 'Hoà' },
+      { hz: '家', py: 'jiā', viet: 'Nhà, gia đình', loai: 'Danh từ', hv: 'Gia' },
+      { hz: '几', py: 'jǐ', viet: 'Mấy (số lượng nhỏ)', loai: 'Đại từ nghi vấn', hv: 'Kỉ' },
+      { hz: '口', py: 'kǒu', viet: 'Khẩu (lượng từ đếm người trong nhà)', loai: 'Lượng từ', hv: 'Khẩu' },
+      { hz: '两', py: 'liǎng', viet: 'Hai (trước lượng từ)', loai: 'Số từ', hv: 'Lưỡng' },
+      { hz: '弟弟', py: 'dìdi', viet: 'Em trai', loai: 'Danh từ', hv: 'Đệ đệ' },
+      { hz: '妹妹', py: 'mèimei', viet: 'Em gái', loai: 'Danh từ', hv: 'Muội muội' },
+      { hz: '爷爷', py: 'yéye', viet: 'Ông nội', loai: 'Danh từ', hv: 'Gia gia' },
+      { hz: '奶奶', py: 'nǎinai', viet: 'Bà nội', loai: 'Danh từ', hv: 'Nãi nãi' },
+      { hz: '岁', py: 'suì', viet: 'Tuổi', loai: 'Danh từ', hv: 'Tuế' },
+      { hz: '多大', py: 'duōdà', viet: 'Bao nhiêu tuổi?', loai: 'Đại từ nghi vấn', hv: 'Đa đại' },
+    ],
+    mc: [
+      { q: '你家___几口人？', opts: ['是', '有', '做', '和'], optspy: ['shì', 'yǒu', 'zuò', 'hé'], ans: 1 },
+      { q: '"两个弟弟" nghĩa là gì?', opts: ['Hai chị gái', 'Hai anh trai', 'Hai em trai', 'Hai em gái'], ans: 2 },
+      { q: '你今年___大？(Năm nay bạn bao nhiêu tuổi?)', opts: ['几', '多', '很', '有'], optspy: ['jǐ', 'duō', 'hěn', 'yǒu'], ans: 1 },
+      { q: '我家有___口人 — năm người → điền số nào?', opts: ['两', '五', '几', '多'], optspy: ['liǎng', 'wǔ', 'jǐ', 'duō'], ans: 1 },
+    ],
+    fill: [
+      { s: '我家有四___人。', blank: '口' },
+      { s: '她___没有哥哥，___有一个姐姐。', blank: '没有 / 有' },
+      { s: '你今年多___？', blank: '大' },
+      { s: '我有___个弟弟和一个妹妹。', blank: '两' },
+    ],
+    match: [
+      { hz: '哥哥', viet: 'Anh trai' },
+      { hz: '姐姐', viet: 'Chị gái' },
+      { hz: '弟弟', viet: 'Em trai' },
+      { hz: '妹妹', viet: 'Em gái' },
+      { hz: '爷爷', viet: 'Ông nội' },
+      { hz: '奶奶', viet: 'Bà nội' },
+    ]
+  },
+  {
+    id: 5,
+    title: 'Bài 5',
+    subtitle: '你的生日几月几号？',
+    topic: 'Ngày tháng & Sinh nhật',
+    grammar: ['Thứ tự thời gian: 年→月→日/号→星期', '了 — biểu thị hoàn thành/thay đổi', '吧 — đề nghị/phỏng đoán'],
+    vocab: [
+      { hz: '生日', py: 'shēngrì', viet: 'Sinh nhật', loai: 'Danh từ', hv: 'Sinh nhật' },
+      { hz: '月', py: 'yuè', viet: 'Tháng; trăng', loai: 'Danh từ', hv: 'Nguyệt' },
+      { hz: '号', py: 'hào', viet: 'Ngày (khẩu ngữ)', loai: 'Danh từ', hv: 'Hào' },
+      { hz: '日', py: 'rì', viet: 'Ngày (văn viết)', loai: 'Danh từ', hv: 'Nhật' },
+      { hz: '了', py: 'le', viet: 'Rồi (trợ từ hoàn thành)', loai: 'Trợ từ', hv: 'Liễu' },
+      { hz: '星期', py: 'xīngqī', viet: 'Tuần; thứ', loai: 'Danh từ', hv: 'Tinh kì' },
+      { hz: '昨天', py: 'zuótiān', viet: 'Hôm qua', loai: 'Danh từ', hv: 'Tác thiên' },
+      { hz: '明天', py: 'míngtiān', viet: 'Ngày mai', loai: 'Danh từ', hv: 'Minh thiên' },
+      { hz: '今年', py: 'jīnnián', viet: 'Năm nay', loai: 'Danh từ', hv: 'Kim niên' },
+      { hz: '去', py: 'qù', viet: 'Đi (tới nơi nào đó)', loai: 'Động từ', hv: 'Khứ' },
+      { hz: '玩儿', py: 'wánr', viet: 'Chơi, đi chơi', loai: 'Động từ', hv: 'Ngoạn' },
+      { hz: '休息', py: 'xiūxi', viet: 'Nghỉ ngơi', loai: 'Động từ', hv: 'Hưu tức' },
+      { hz: '吧', py: 'ba', viet: 'Nhé, đi (đề nghị/phỏng đoán)', loai: 'Trợ từ', hv: 'Ba' },
+      { hz: '年', py: 'nián', viet: 'Năm', loai: 'Danh từ', hv: 'Niên' },
+    ],
+    mc: [
+      { q: 'Thứ tự thời gian đúng trong tiếng Trung?', opts: ['月→日→星期→年', '年→月→日→星期', '星期→年→月→日', '日→月→年→星期'], optspy: ['yuè→rì→xīngqī→nián', 'nián→yuè→rì→xīngqī', 'xīngqī→nián→yuè→rì', 'rì→yuè→nián→xīngqī'], ans: 1 },
+      { q: '今天是星期___？ (Thứ 2 — điền số mấy?)', opts: ['天', '日', '一', '七'], optspy: ['tiān', 'rì', 'yī', 'qī'], ans: 2 },
+      { q: '"生日快乐" nghĩa là gì?', opts: ['Chúc mừng năm mới', 'Chúc mừng sinh nhật', 'Chúc mừng ngày mới', 'Sinh nhật vui vẻ'], ans: 3 },
+      { q: '我们去玩___！(Chúng ta đi chơi nhé!)', opts: ['了', '吗', '吧', '呢'], optspy: ['le', 'ma', 'ba', 'ne'], ans: 2 },
+    ],
+    fill: [
+      { s: '你的___日是几月几号？', blank: '生' },
+      { s: '今天是2024___3___15___。', blank: '年 / 月 / 日' },
+      { s: '明天___星期几？', blank: '是' },
+      { s: '我们明天去玩___！', blank: '吧' },
+    ],
+    match: [
+      { hz: '星期一', viet: 'Thứ Hai' },
+      { hz: '星期三', viet: 'Thứ Tư' },
+      { hz: '星期五', viet: 'Thứ Sáu' },
+      { hz: '星期天', viet: 'Chủ nhật' },
+      { hz: '昨天', viet: 'Hôm qua' },
+      { hz: '明天', viet: 'Ngày mai' },
+    ]
+  },
+  {
+    id: 6,
+    title: 'Bài 6',
+    subtitle: '现在几点了？',
+    topic: 'Thời gian & Lịch trình',
+    grammar: ['点/分/刻/半 — đọc giờ', 'Phó từ thời gian: 上午/下午/中午/早上/晚上', '上课/下课/起床/睡觉'],
+    vocab: [
+      { hz: '现在', py: 'xiànzài', viet: 'Bây giờ, lúc này', loai: 'Danh từ', hv: 'Hiện tại' },
+      { hz: '点', py: 'diǎn', viet: 'Giờ (giờ đồng hồ)', loai: 'Lượng từ', hv: 'Điểm' },
+      { hz: '分', py: 'fēn', viet: 'Phút', loai: 'Lượng từ', hv: 'Phân' },
+      { hz: '刻', py: 'kè', viet: '15 phút (một khắc)', loai: 'Lượng từ', hv: 'Khắc' },
+      { hz: '半', py: 'bàn', viet: 'Rưỡi (30 phút)', loai: 'Số từ', hv: 'Bán' },
+      { hz: '差', py: 'chà', viet: 'Thiếu, kém (giờ kém mấy phút)', loai: 'Động từ', hv: 'Sai' },
+      { hz: '上课', py: 'shàngkè', viet: 'Vào học, lên lớp', loai: 'Động từ li hợp', hv: 'Thượng khóa' },
+      { hz: '下课', py: 'xiàkè', viet: 'Tan học, ra về', loai: 'Động từ li hợp', hv: 'Hạ khóa' },
+      { hz: '汉语', py: 'Hànyǔ', viet: 'Tiếng Trung (Hán ngữ)', loai: 'Danh từ riêng', hv: 'Hán ngữ' },
+      { hz: '上午', py: 'shàngwǔ', viet: 'Buổi sáng (trước 12h)', loai: 'Danh từ', hv: 'Thượng ngọ' },
+      { hz: '中午', py: 'zhōngwǔ', viet: 'Buổi trưa', loai: 'Danh từ', hv: 'Trung ngọ' },
+      { hz: '下午', py: 'xiàwǔ', viet: 'Buổi chiều (sau 12h)', loai: 'Danh từ', hv: 'Hạ ngọ' },
+      { hz: '早上', py: 'zǎoshang', viet: 'Sáng sớm', loai: 'Danh từ', hv: 'Tảo thượng' },
+      { hz: '晚上', py: 'wǎnshang', viet: 'Buổi tối', loai: 'Danh từ', hv: 'Vãn thượng' },
+      { hz: '起床', py: 'qǐchuáng', viet: 'Dậy khỏi giường', loai: 'Động từ li hợp', hv: 'Khởi sàng' },
+      { hz: '睡觉', py: 'shuìjiào', viet: 'Ngủ, đi ngủ', loai: 'Động từ li hợp', hv: 'Thụy giác' },
+    ],
+    mc: [
+      { q: '"两点一刻" là mấy giờ?', opts: ['2:05', '2:15', '2:30', '2:45'], ans: 1 },
+      { q: '"差五分三点" là mấy giờ?', opts: ['2:55', '3:05', '3:55', '2:05'], ans: 0 },
+      { q: 'Trường học thường 上课 vào buổi nào?', opts: ['晚上', '上午', '下午', '中午'], optspy: ['wǎnshang', 'shàngwǔ', 'xiàwǔ', 'zhōngwǔ'], ans: 1 },
+      { q: '早上___床，晚上___觉。', opts: ['起/睡', '上/下', '去/来', '开/关'], optspy: ['qǐ/shuì', 'shàng/xià', 'qù/lái', 'kāi/guān'], ans: 0 },
+    ],
+    fill: [
+      { s: '现在___点___分。(bạn điền giờ thực tế)', blank: '几 / 几' },
+      { s: '我___上___下课。(sáng lên lớp)', blank: '上午 / 课' },
+      { s: '他___上八点起床。(sáng sớm)', blank: '早' },
+      { s: '下午三点___，我们去吃饭吧。', blank: '下课' },
+    ],
+    match: [
+      { hz: '上午', viet: 'Buổi sáng (trước 12h)' },
+      { hz: '下午', viet: 'Buổi chiều (sau 12h)' },
+      { hz: '中午', viet: 'Buổi trưa' },
+      { hz: '早上', viet: 'Sáng sớm' },
+      { hz: '晚上', viet: 'Buổi tối' },
+      { hz: '睡觉', viet: 'Đi ngủ' },
+    ]
+  },
+  {
+    id: 7,
+    title: 'Bài 7',
+    subtitle: '你会做饭吗？',
+    topic: 'Nấu ăn & Món ăn',
+    grammar: ['会 + động từ (biết làm gì)', '喜欢 + danh từ/động từ (thích)', '给 + người + động từ (cho ai làm gì)'],
+    vocab: [
+      { hz: '会', py: 'huì', viet: 'Biết làm (kỹ năng học được)', loai: 'Trợ động từ', hv: 'Hội' },
+      { hz: '做饭', py: 'zuò fàn', viet: 'Nấu ăn, nấu cơm', loai: 'Động từ li hợp', hv: 'Tố phạn' },
+      { hz: '喜欢', py: 'xǐhuan', viet: 'Thích', loai: 'Động từ', hv: 'Hỉ hoan' },
+      { hz: '菜', py: 'cài', viet: 'Món ăn; rau', loai: 'Danh từ', hv: 'Thái' },
+      { hz: '给', py: 'gěi', viet: 'Cho (ai đó)', loai: 'Giới từ/Động từ', hv: 'Cấp' },
+      { hz: '面条儿', py: 'miàntiáor', viet: 'Mì sợi, mì', loai: 'Danh từ', hv: 'Diện điều nhi' },
+      { hz: '饺子', py: 'jiǎozi', viet: 'Sủi cảo, há cảo', loai: 'Danh từ', hv: 'Giảo tử' },
+      { hz: '河粉', py: 'héfěn', viet: 'Phở, bánh phở', loai: 'Danh từ', hv: 'Hà phấn' },
+      { hz: '包子', py: 'bāozi', viet: 'Bánh bao', loai: 'Danh từ', hv: 'Bao tử' },
+      { hz: '炒饭', py: 'chǎofàn', viet: 'Cơm rang', loai: 'Danh từ', hv: 'Sao phạn' },
+      { hz: '好吃', py: 'hǎochī', viet: 'Ngon (đồ ăn)', loai: 'Tính từ', hv: 'Hảo ngật' },
+      { hz: '饿', py: 'è', viet: 'Đói', loai: 'Tính từ', hv: 'Ngạ' },
+      { hz: '想', py: 'xiǎng', viet: 'Muốn, nghĩ', loai: 'Trợ động từ', hv: 'Tưởng' },
+      { hz: '外卖', py: 'wàimài', viet: 'Đồ ăn giao tận nơi', loai: 'Danh từ', hv: 'Ngoại mại' },
+      { hz: '没关系', py: 'méiguānxi', viet: 'Không sao, không có vấn đề', loai: 'Cụm cố định', hv: 'Một quan hệ' },
+      { hz: '好吃', py: 'hǎochī', viet: 'Ngon (đồ ăn)', loai: 'Tính từ', hv: 'Hảo ngật' },
+    ],
+    mc: [
+      { q: '你___做饭吗？(Bạn có biết nấu ăn không?)', opts: ['想', '会', '喜欢', '给'], optspy: ['xiǎng', 'huì', 'xǐhuan', 'gěi'], ans: 1 },
+      { q: '我给你___面条儿。 (Tôi nấu mì sợi cho bạn)', opts: ['吃', '做', '有', '是'], optspy: ['chī', 'zuò', 'yǒu', 'shì'], ans: 1 },
+      { q: '"好吃" dùng để nói về gì?', opts: ['Người đẹp', 'Đồ ăn ngon', 'Món ăn rẻ', 'Nấu giỏi'], ans: 1 },
+      { q: '我___吃饺子，___吃炒饭。(Tôi thích ăn sủi cảo, không thích ăn cơm rang)', opts: ['喜欢/不喜欢', '会/不会', '想/不想', '给/不给'], optspy: ['xǐhuan/bù xǐhuan', 'huì/bú huì', 'xiǎng/bù xiǎng', 'gěi/bù gěi'], ans: 0 },
+    ],
+    fill: [
+      { s: '你___做什么菜？(Bạn biết nấu món gì?)', blank: '会' },
+      { s: '我___你做河粉。(Tôi nấu phở cho bạn)', blank: '给' },
+      { s: '我很___，想吃饺子。(Tôi rất đói)', blank: '饿' },
+      { s: '这家店的炒饭很___！(Rất ngon!)', blank: '好吃' },
+    ],
+    match: [
+      { hz: '面条儿', viet: 'Mì sợi' },
+      { hz: '饺子', viet: 'Sủi cảo' },
+      { hz: '河粉', viet: 'Phở' },
+      { hz: '包子', viet: 'Bánh bao' },
+      { hz: '炒饭', viet: 'Cơm rang' },
+      { hz: '外卖', viet: 'Đồ ăn giao tận nơi' },
+    ]
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let role = 'student';
+let currentBai = null;
+let currentMode = 'vocab';
+let pinyinMode = false;   // false = Chữ Hán, true = Pinyin
+const TEACHER_PIN = '2024';
+
+/* ── Student name ── */
+function getStudentName() {
+  try { return localStorage.getItem('hsk_student_name') || '' } catch(e) { return '' }
+}
+function setStudentName(n) {
+  try { localStorage.setItem('hsk_student_name', n.trim()) } catch(e) {}
+}
+function updateBadge() {
+  const n = getStudentName();
+  const el = document.getElementById('studentBadge');
+  if (el) el.textContent = n ? '👤 ' + n : '👤 …';
+}
+function saveName() {
+  const val = document.getElementById('nameInput').value.trim();
+  if (!val) { document.getElementById('nameErr').classList.remove('hidden'); return; }
+  document.getElementById('nameErr').classList.add('hidden');
+  setStudentName(val);
+  updateBadge();
+  document.getElementById('nameModal').classList.add('hidden');
+  buildSidebar();
+}
+function promptChangeName() {
+  const cur = getStudentName();
+  document.getElementById('nameInput').value = cur;
+  document.getElementById('nameErr').classList.add('hidden');
+  document.getElementById('nameModal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('nameInput').focus(), 50);
+}
+
+/* ── Teacher PIN ── */
+let logoClickCount = 0, logoClickTimer = null;
+function logoClick() {
+  logoClickCount++;
+  clearTimeout(logoClickTimer);
+  logoClickTimer = setTimeout(() => { logoClickCount = 0 }, 2000);
+  if (logoClickCount >= 5) {
+    logoClickCount = 0;
+    openPinModal();
+  }
+}
+function openPinModal() {
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinErr').classList.add('hidden');
+  document.getElementById('pinModal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('pinInput').focus(), 50);
+}
+function closePinModal() {
+  document.getElementById('pinModal').classList.add('hidden');
+}
+function checkPin() {
+  const val = document.getElementById('pinInput').value;
+  if (val === TEACHER_PIN) {
+    closePinModal();
+    enterTeacherMode();
+  } else {
+    document.getElementById('pinErr').classList.remove('hidden');
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinInput').focus();
+  }
+}
+function enterTeacherMode() {
+  role = 'teacher';
+  showTeacherDash();
+}
+
+/* ── Pinyin mode ── */
+function togglePinyinMode() {
+  pinyinMode = !pinyinMode;
+  const track = document.getElementById('pyTrack');
+  const label = document.getElementById('pyToggleLabel');
+  if (track) track.classList.toggle('on', pinyinMode);
+  if (label) label.textContent = pinyinMode ? '拼音✓' : '拼音';
+  try { localStorage.setItem('hsk_py_mode', pinyinMode ? '1' : '0') } catch(e) {}
+  if (currentBai && role === 'student') showStudentView(currentBai);
+}
+function initPinyinMode() {
+  try { pinyinMode = localStorage.getItem('hsk_py_mode') === '1' } catch(e) {}
+  const track = document.getElementById('pyTrack');
+  const label = document.getElementById('pyToggleLabel');
+  if (track) track.classList.toggle('on', pinyinMode);
+  if (label) label.textContent = pinyinMode ? '拼音✓' : '拼音';
+}
+
+/* ── Progress key per student ── */
+function progKey() {
+  const n = getStudentName();
+  return n ? 'hsk_prog_' + n : 'hsk_prog_default';
+}
+let cardIndex = 0;
+let cardFlipped = false;
+let cardKnown = new Set(), cardUnknown = new Set();
+let mcState = {};  // {qIdx: answeredOptIdx}
+let fillState = {}; // {qIdx: submitted}
+let matchState = { selLeft: null, selRight: null, matched: new Set() };
+
+// Progress tracking (localStorage, keyed by student name)
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem(progKey()) || '{}') } catch(e) { return {} }
+}
+function saveProgress(data) {
+  try { localStorage.setItem(progKey(), JSON.stringify(data)) } catch(e) {}
+}
+function getStats(baiId) {
+  const p = getProgress();
+  return p[baiId] || { sessions: 0, correct: 0, wrong: 0, wrongWords: {} };
+}
+function recordResult(baiId, word, correct) {
+  const p = getProgress();
+  if (!p[baiId]) p[baiId] = { sessions: 0, correct: 0, wrong: 0, wrongWords: {} };
+  if (correct) { p[baiId].correct++ }
+  else {
+    p[baiId].wrong++;
+    p[baiId].wrongWords[word] = (p[baiId].wrongWords[word] || 0) + 1;
+  }
+  saveProgress(p);
+}
+function recordSession(baiId) {
+  const p = getProgress();
+  if (!p[baiId]) p[baiId] = { sessions: 0, correct: 0, wrong: 0, wrongWords: {} };
+  p[baiId].sessions++;
+  saveProgress(p);
+}
+
+/* ============================================================
+   BUILD SIDEBAR
+   ============================================================ */
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = '<div class="sidebar-label">Bài học</div>';
+  BAI.forEach(b => {
+    const st = getStats(b.id);
+    const total = st.correct + st.wrong;
+    const pct = total > 0 ? Math.round(st.correct / total * 100) : null;
+    const btn = document.createElement('button');
+    btn.className = 'bai-btn' + (currentBai?.id === b.id ? ' active' : '');
+    btn.dataset.id = b.id;
+    btn.innerHTML = `
+      <span class="bai-num">${b.id}</span>
+      <span class="bai-title">${b.subtitle}</span>
+      <span class="bai-prog">${pct !== null ? pct+'%' : ''}</span>
+    `;
+    btn.onclick = () => selectBai(b.id);
+    sb.appendChild(btn);
+  });
+}
+
+/* ============================================================
+   ROLE SWITCH
+   ============================================================ */
+function setRole(r) {
+  role = r;
+  if (r === 'teacher') showTeacherDash();
+  else if (currentBai) showStudentView(currentBai);
+  else { showView('welcome') }
+}
+
+/* ============================================================
+   SELECT BAI
+   ============================================================ */
+function selectBai(id) {
+  currentBai = BAI.find(b => b.id === id);
+  cardIndex = 0; cardFlipped = false;
+  cardKnown = new Set(); cardUnknown = new Set();
+  mcState = {}; fillState = {};
+  matchState = { selLeft: null, selRight: null, matched: new Set() };
+  currentMode = 'vocab';
+  buildSidebar();
+  if (role === 'student') showStudentView(currentBai);
+  document.getElementById('currentBaiLabel').textContent = `${currentBai.title} — ${currentBai.topic}`;
+}
+
+function showView(v) {
+  ['welcomeView','studentView','teacherView'].forEach(x => {
+    document.getElementById(x).classList.toggle('hidden', x !== v+'View');
+  });
+}
+
+/* ============================================================
+   STUDENT VIEW
+   ============================================================ */
+function showStudentView(bai) {
+  showView('student');
+  document.getElementById('lvEyebrow').textContent = bai.title;
+  document.getElementById('lvTitle').textContent = bai.subtitle + ' — ' + bai.topic;
+  document.getElementById('lvSub').textContent = bai.vocab.length + ' từ vựng  •  ' + bai.grammar.join('  •  ');
+  renderStatsStrip(bai);
+  renderModeTabs(bai);
+  renderMode(bai, currentMode);
+}
+
+function renderStatsStrip(bai) {
+  const st = getStats(bai.id);
+  const total = st.correct + st.wrong;
+  const acc = total > 0 ? Math.round(st.correct / total * 100) : '—';
+  document.getElementById('statsStrip').innerHTML = `
+    <div class="stat-pill"><span class="stat-num">${st.sessions}</span><span class="stat-lbl">lần ôn</span></div>
+    <div class="stat-pill"><span class="stat-num">${st.correct}</span><span class="stat-lbl">đúng</span></div>
+    <div class="stat-pill"><span class="stat-num">${st.wrong}</span><span class="stat-lbl">sai</span></div>
+    <div class="stat-pill"><span class="stat-num">${acc}${total>0?'%':''}</span><span class="stat-lbl">chính xác</span></div>
+  `;
+}
+
+function renderModeTabs(bai) {
+  const modes = [
+    { id: 'vocab', label: '📖 Từ vựng' },
+    { id: 'flash', label: '🃏 Flashcard' },
+    { id: 'mc', label: '📝 Trắc nghiệm' },
+    { id: 'fill', label: '✏️ Điền từ' },
+    { id: 'match', label: '🔗 Ghép cặp' },
+  ];
+  document.getElementById('modeTabs').innerHTML = modes.map(m =>
+    `<button class="mode-tab ${currentMode===m.id?'active':''}" onclick="switchMode('${m.id}')">${m.label}</button>`
+  ).join('');
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  cardIndex = 0; cardFlipped = false;
+  cardKnown = new Set(); cardUnknown = new Set();
+  mcState = {}; fillState = {};
+  matchState = { selLeft: null, selRight: null, matched: new Set() };
+  renderModeTabs(currentBai);
+  renderMode(currentBai, mode);
+}
+
+function renderMode(bai, mode) {
+  const progWrap = document.getElementById('progBarWrap');
+  progWrap.style.display = 'none';
+  if (mode === 'vocab') renderVocab(bai);
+  else if (mode === 'flash') renderFlash(bai);
+  else if (mode === 'mc') renderMC(bai);
+  else if (mode === 'fill') renderFill(bai);
+  else if (mode === 'match') renderMatch(bai);
+}
+
+/* ---- VOCAB TABLE ---- */
+function renderVocab(bai) {
+  const mc = document.getElementById('modeContent');
+  mc.innerHTML = `
+    <table class="vocab-table">
+      <thead><tr>
+        <th>Chữ Hán</th><th>Phiên âm</th><th>Loại từ</th><th>Nghĩa</th><th>Hán Việt</th>
+      </tr></thead>
+      <tbody>${bai.vocab.map(v => `
+        <tr>
+          <td class="hanzi-cell">${v.hz}</td>
+          <td class="pinyin-cell">${v.py}</td>
+          <td><span class="loai-badge">${v.loai}</span></td>
+          <td>${v.viet}</td>
+          <td style="color:var(--fg3);font-style:italic;font-size:.82rem">${v.hv}</td>
+        </tr>
+      `).join('')}</tbody>
+    </table>
+    <div style="margin-top:16px;font-size:.82rem;color:var(--fg3)">
+      <strong style="color:var(--fg2)">Ngữ pháp:</strong> ${bai.grammar.join(' &nbsp;|&nbsp; ')}
+    </div>
+  `;
+}
+
+/* ---- FLASHCARD ---- */
+function renderFlash(bai) {
+  recordSession(bai.id);
+  const mc = document.getElementById('modeContent');
+  const progWrap = document.getElementById('progBarWrap');
+  progWrap.style.display = 'block';
+
+  const updateCard = () => {
+    const v = bai.vocab[cardIndex];
+    const pct = Math.round((cardKnown.size + cardUnknown.size) / bai.vocab.length * 100);
+    document.getElementById('progBar').style.width = pct + '%';
+
+    mc.innerHTML = `
+      <div class="flashcard-wrap">
+        <div class="flashcard-container" onclick="flipCard()">
+          <div class="flashcard${cardFlipped?' flipped':''}" id="theCard">
+            <div class="card-face front">
+              ${pinyinMode
+                ? `<span class="card-pinyin" style="font-size:2rem">${v.py}</span><span class="card-hanzi" style="font-size:1.3rem;opacity:.5">${v.hz}</span>`
+                : `<span class="card-hanzi">${v.hz}</span>`}
+              <span class="card-hint">Nhấn để xem nghĩa →</span>
+            </div>
+            <div class="card-face back">
+              <span class="card-pinyin">${v.py}</span>
+              <span class="card-hanzi" style="font-size:2rem">${v.hz}</span>
+              <span class="card-viet">${v.viet}</span>
+              <span class="card-hanviet">${v.hv}</span>
+              <span class="loai-badge">${v.loai}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-nav">
+          <button class="nav-btn" onclick="prevCard()" ${cardIndex===0?'disabled':''}>←</button>
+          <span class="card-counter">${cardIndex+1} / ${bai.vocab.length}</span>
+          <button class="nav-btn" onclick="nextCard()" ${cardIndex===bai.vocab.length-1?'disabled':''}>→</button>
+        </div>
+        <div class="know-btns" id="knowBtns" style="${!cardFlipped?'opacity:.35;pointer-events:none':''}">
+          <button class="know-btn no" onclick="markCard(false)">❌ Chưa nhớ</button>
+          <button class="know-btn yes" onclick="markCard(true)">✅ Đã nhớ</button>
+        </div>
+        <div style="font-size:.78rem;color:var(--fg3);margin-top:4px">
+          Đã nhớ: <strong style="color:var(--green)">${cardKnown.size}</strong> &nbsp;|&nbsp; Chưa nhớ: <strong style="color:var(--accent)">${cardUnknown.size}</strong>
+        </div>
+      </div>
+    `;
+  };
+
+  updateCard();
+
+  window.flipCard = () => {
+    cardFlipped = !cardFlipped;
+    document.getElementById('theCard')?.classList.toggle('flipped', cardFlipped);
+    const kb = document.getElementById('knowBtns');
+    if (kb) { kb.style.opacity = cardFlipped ? '1' : '.35'; kb.style.pointerEvents = cardFlipped ? 'auto' : 'none' }
+  };
+  window.prevCard = () => { if (cardIndex > 0) { cardIndex--; cardFlipped = false; updateCard() } };
+  window.nextCard = () => { if (cardIndex < bai.vocab.length - 1) { cardIndex++; cardFlipped = false; updateCard() } };
+  window.markCard = (known) => {
+    const word = bai.vocab[cardIndex].hz;
+    if (known) { cardKnown.add(cardIndex); cardUnknown.delete(cardIndex); recordResult(bai.id, word, true) }
+    else { cardUnknown.add(cardIndex); cardKnown.delete(cardIndex); recordResult(bai.id, word, false) }
+    renderStatsStrip(bai);
+    if (cardIndex < bai.vocab.length - 1) { cardIndex++; cardFlipped = false; updateCard() }
+    else {
+      // show completion
+      mc.innerHTML = `
+        <div class="complete-box">
+          <div class="complete-icon">${cardKnown.size === bai.vocab.length ? '🎉' : '📚'}</div>
+          <div class="complete-title">${cardKnown.size === bai.vocab.length ? 'Tuyệt vời!' : 'Đã xem xong!'}</div>
+          <div class="complete-sub">Bạn đã lật qua tất cả ${bai.vocab.length} thẻ</div>
+          <div class="complete-stats">
+            <div><span class="cs-num">${cardKnown.size}</span><span class="cs-lbl">Đã nhớ</span></div>
+            <div><span class="cs-num">${cardUnknown.size}</span><span class="cs-lbl">Chưa nhớ</span></div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center">
+            <button class="btn btn-primary" onclick="switchMode('flash')">🔄 Làm lại</button>
+            <button class="btn btn-sec" onclick="switchMode('mc')">📝 Trắc nghiệm</button>
+          </div>
+        </div>
+      `;
+      progWrap.style.display = 'none';
+      buildSidebar();
+    }
+  };
+}
+
+/* Build a char-level pinyin map from all BAI data (every Hán tự → its syllable) */
+function buildCharPyMap() {
+  const charMap = {};
+
+  // ── Hardcoded essentials: numbers, common chars not always in vocab ──
+  const BASE = {
+    // Numbers
+    '零':'líng','一':'yī','二':'èr','三':'sān','四':'sì','五':'wǔ',
+    '六':'liù','七':'qī','八':'bā','九':'jiǔ','十':'shí','百':'bǎi','千':'qiān','万':'wàn',
+    // Particles & function words
+    '的':'de','了':'le','吗':'ma','呢':'ne','吧':'ba','啊':'a','嘛':'ma','哦':'ó',
+    '什':'shén','么':'me','不':'bù','没':'méi','也':'yě','都':'dōu','很':'hěn',
+    '还':'hái','再':'zài','就':'jiù','才':'cái','已':'yǐ','经':'jīng',
+    '和':'hé','或':'huò','但':'dàn','因':'yīn','为':'wèi','所':'suǒ',
+    '从':'cóng','对':'duì','把':'bǎ','被':'bèi','给':'gěi','让':'ràng','叫':'jiào',
+    // Pronouns
+    '我':'wǒ','你':'nǐ','您':'nín','他':'tā','她':'tā','它':'tā','们':'men',
+    '这':'zhè','那':'nà','哪':'nǎ','谁':'shéi',
+    // Verbs
+    '是':'shì','有':'yǒu','在':'zài','做':'zuò','去':'qù','来':'lái',
+    '说':'shuō','看':'kàn','听':'tīng','写':'xiě','读':'dú','问':'wèn',
+    '吃':'chī','喝':'hē','买':'mǎi','卖':'mài','开':'kāi','关':'guān',
+    '上':'shàng','下':'xià','进':'jìn','出':'chū','回':'huí',
+    '知':'zhī','道':'dào','想':'xiǎng','喜':'xǐ','欢':'huan',
+    '会':'huì','能':'néng','可':'kě','以':'yǐ','应':'yīng',
+    // Adjectives
+    '好':'hǎo','坏':'huài','大':'dà','小':'xiǎo','多':'duō','少':'shǎo',
+    '高':'gāo','兴':'xìng','忙':'máng','累':'lèi','快':'kuài','乐':'lè',
+    '早':'zǎo','晚':'wǎn','新':'xīn','旧':'jiù','冷':'lěng','热':'rè',
+    // Nouns - time
+    '年':'nián','月':'yuè','日':'rì','号':'hào','天':'tiān','时':'shí',
+    '星':'xīng','期':'qī','今':'jīn','明':'míng','昨':'zuó','前':'qián','后':'hòu',
+    // Nouns - general
+    '人':'rén','家':'jiā','国':'guó','中':'zhōng','里':'lǐ','外':'wài',
+    '工':'gōng','作':'zuò','学':'xué','生':'shēng','老':'lǎo','师':'shī',
+    '同':'tóng','朋':'péng','友':'you','名':'míng','位':'wèi',
+    // Measure words
+    '个':'gè','口':'kǒu','两':'liǎng','几':'jǐ','岁':'suì','些':'xiē',
+    // Time expressions
+    '点':'diǎn','分':'fēn','刻':'kè','半':'bàn','差':'chà',
+    // Food & daily actions
+    '饭':'fàn','菜':'cài','面':'miàn','条':'tiáo','儿':'r',
+    '起':'qǐ','睡':'shuì','觉':'jiào','床':'chuáng',
+    '玩':'wán','店':'diàn','家':'jiā','饿':'è','炒':'chǎo','锅':'guō',
+    '认':'rèn','识':'shí','叫':'jiào','们':'men',
+    // Multi-char essentials
+    '什么':'shénme','没有':'méiyǒu','不是':'bú shì','不好':'bù hǎo',
+    '多大':'duōdà','星期':'xīngqī',
+  };
+  Object.assign(charMap, BASE);
+
+  // ── From vocab data ──
+  BAI.forEach(b => {
+    (b.vocab || []).forEach(v => {
+      if (!v.hz || !v.py) return;
+      charMap[v.hz] = v.py; // whole word
+      if (v.hz.length === 1) charMap[v.hz] = v.py;
+    });
+  });
+  // Second pass: single-char entries take priority
+  BAI.forEach(b => {
+    (b.vocab || []).forEach(v => {
+      if (v.hz && v.hz.length === 1 && v.py) charMap[v.hz] = v.py;
+    });
+  });
+  return charMap;
+}
+let _charPyMap = null;
+function getCharPyMap() {
+  if (!_charPyMap) _charPyMap = buildCharPyMap();
+  return _charPyMap;
+}
+// Reset cache if needed (call after BAI data changes)
+function resetCharPyMap() { _charPyMap = null; }
+
+/* Convert a hanzi string to pinyin using greedy word+char lookup */
+function hzToPyDisplay(hz, pyMap) {
+  if (!pinyinMode) return hz;
+  const charMap = getCharPyMap();
+  // Try exact whole-word match first (for vocab multi-char words)
+  if (pyMap[hz]) return pyMap[hz];
+  if (charMap[hz] && charMap[hz] !== null) return charMap[hz];
+
+  // Greedy left-to-right: try longest word match, then single char
+  let result = '';
+  let i = 0;
+  while (i < hz.length) {
+    // Check if current char is a CJK character at all
+    const code = hz.charCodeAt(i);
+    if (code < 0x4e00 || code > 0x9fff) {
+      // Not Hanzi — keep as-is (punctuation, spaces, etc.)
+      result += hz[i]; i++; continue;
+    }
+    // Try 2-char word first
+    if (i + 1 < hz.length) {
+      const two = hz.slice(i, i+2);
+      if (pyMap[two]) { result += pyMap[two] + ' '; i += 2; continue; }
+      if (charMap[two] && charMap[two] !== null) { result += charMap[two] + ' '; i += 2; continue; }
+    }
+    // Single char
+    const c = hz[i];
+    if (pyMap[c]) { result += pyMap[c] + ' '; i++; continue; }
+    if (charMap[c] && charMap[c] !== null) { result += charMap[c] + ' '; i++; continue; }
+    // Unknown char — keep original
+    result += c; i++;
+  }
+  return result.trim() || hz;
+}
+
+/* ---- MULTIPLE CHOICE ---- */
+function renderMC(bai) {
+  const mc = document.getElementById('modeContent');
+  const qs = bai.mc;
+  const pyMap = buildPyLookup(bai);
+  mc.innerHTML = `<div class="mc-wrap" id="mcWrap"></div>`;
+  const wrap = document.getElementById('mcWrap');
+
+  qs.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'mc-question';
+    div.id = `mc-${qi}`;
+    const lines = q.q.split('\n');
+    const correctOptDisplay = pinyinMode ? (q.optspy ? q.optspy[q.ans] : hzToPyDisplay(q.opts[q.ans], pyMap)) : q.opts[q.ans];
+    div.innerHTML = `
+      <div class="mc-q-num">Câu ${qi+1}</div>
+      ${lines.map((l,i) => i===0
+        ? `<span class="mc-q-hanzi">${pinyinMode ? hzToPyDisplay(l, pyMap) : l}</span>`
+        : `<div class="mc-q-text">${l}</div>`).join('')}
+      <div class="mc-opts" id="mcOpts-${qi}">
+        ${q.opts.map((opt, oi) => `
+          <div class="mc-opt${mcState[qi]!==undefined?' disabled':''} ${mcState[qi]!==undefined?(oi===q.ans?'reveal-correct':(oi===mcState[qi]?'selected-wrong':''))  :''}"
+               onclick="answerMC(${qi},${oi})" id="mc-opt-${qi}-${oi}">
+            <span class="mc-opt-key">${'ABCD'[oi]}</span>
+            <span>${pinyinMode ? (q.optspy ? q.optspy[oi] : hzToPyDisplay(opt, pyMap)) : opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      ${mcState[qi]!==undefined ? `<div class="mc-explain">${mcState[qi]===q.ans?'✅ Chính xác!':'❌ Sai. Đáp án đúng: '+correctOptDisplay}</div>` : ''}
+    `;
+    wrap.appendChild(div);
+  });
+
+  window.answerMC = (qi, oi) => {
+    if (mcState[qi] !== undefined) return;
+    mcState[qi] = oi;
+    const q = qs[qi];
+    recordResult(bai.id, `MC-${qi}`, oi === q.ans);
+    renderStatsStrip(bai);
+
+    // update opts
+    q.opts.forEach((_, i) => {
+      const el = document.getElementById(`mc-opt-${qi}-${i}`);
+      if (!el) return;
+      el.classList.add('disabled');
+      if (i === q.ans) el.classList.add('reveal-correct');
+      else if (i === oi) el.classList.add('selected-wrong');
+    });
+    // add explanation
+    const qDiv = document.getElementById(`mc-${qi}`);
+    const existing = qDiv.querySelector('.mc-explain');
+    if (!existing) {
+      const exp = document.createElement('div');
+      exp.className = 'mc-explain';
+      const correctDisplay = pinyinMode ? hzToPyDisplay(q.opts[q.ans], pyMap) : q.opts[q.ans];
+      exp.textContent = oi === q.ans ? '✅ Chính xác!' : '❌ Sai. Đáp án đúng: ' + correctDisplay;
+      qDiv.appendChild(exp);
+    }
+
+    // check if all done
+    if (Object.keys(mcState).length === qs.length) {
+      const correct = qs.filter((q,i) => mcState[i] === q.ans).length;
+      const summary = document.createElement('div');
+      summary.style.cssText = 'margin-top:20px';
+      summary.innerHTML = `
+        <div class="complete-box">
+          <div class="complete-icon">${correct===qs.length?'🏆':'💪'}</div>
+          <div class="complete-title">Hoàn thành trắc nghiệm!</div>
+          <div class="complete-sub">Bài ${bai.id}: ${bai.subtitle}</div>
+          <div class="complete-stats">
+            <div><span class="cs-num">${correct}</span><span class="cs-lbl">Đúng</span></div>
+            <div><span class="cs-num">${qs.length-correct}</span><span class="cs-lbl">Sai</span></div>
+          </div>
+          <button class="btn btn-primary" onclick="switchMode('mc')" style="margin:4px">🔄 Làm lại</button>
+          <button class="btn btn-sec" onclick="switchMode('fill')" style="margin:4px">✏️ Điền từ</button>
+        </div>
+      `;
+      document.getElementById('mcWrap').appendChild(summary);
+    }
+  };
+}
+
+/* ---- FILL IN THE BLANK ---- */
+/* Build a pinyin lookup from vocab so fill exercises can accept pinyin */
+function buildPyLookup(bai) {
+  const map = {};
+  (bai.vocab || []).forEach(v => {
+    if (v.hz) map[v.hz] = v.py;
+  });
+  return map;
+}
+/* Force-convert hz to pinyin (regardless of pinyinMode flag) */
+function hzForcePy(hz, pyMap) {
+  const charMap = getCharPyMap();
+  if (pyMap[hz]) return pyMap[hz];
+  if (charMap[hz] && charMap[hz] !== null) return charMap[hz];
+  let result = '', i = 0;
+  while (i < hz.length) {
+    const code = hz.charCodeAt(i);
+    if (code < 0x4e00 || code > 0x9fff) { result += hz[i]; i++; continue; }
+    if (i + 1 < hz.length) {
+      const two = hz.slice(i, i+2);
+      if (pyMap[two]) { result += pyMap[two] + ' '; i += 2; continue; }
+      if (charMap[two] && charMap[two] !== null) { result += charMap[two] + ' '; i += 2; continue; }
+    }
+    const c = hz[i];
+    if (pyMap[c]) { result += pyMap[c] + ' '; i++; continue; }
+    if (charMap[c] && charMap[c] !== null) { result += charMap[c] + ' '; i++; continue; }
+    result += c; i++;
+  }
+  return result.trim() || hz;
+}
+/* Get pinyin answer for a blank (may contain / or spaces for multi-word) */
+function blankToPy(blank, pyMap) {
+  return blank.split(/\//).map(part => hzForcePy(part.trim(), pyMap)).join(' / ');
+}
+/* Normalize: remove tones for loose comparison */
+function normPy(s) {
+  return s.toLowerCase().replace(/[āáǎà]/g,'a').replace(/[ēéěè]/g,'e').replace(/[īíǐì]/g,'i')
+    .replace(/[ōóǒò]/g,'o').replace(/[ūúǔù]/g,'u').replace(/[ǖǘǚǜ]/g,'v').replace(/\s+/g,'');
+}
+
+function renderFill(bai) {
+  const mc = document.getElementById('modeContent');
+  const qs = bai.fill;
+  const pyMap = buildPyLookup(bai);
+
+  if (pinyinMode) {
+    // ── PINYIN MODE: word-bank selection (click to fill) ──
+    // Build shuffled bank of all answers (shown as pinyin)
+    const bankItems = qs.map((q, qi) => ({ qi, hz: q.blank, py: hzForcePy(q.blank, pyMap) }));
+    // Shuffle bank
+    const bank = [...bankItems].sort(() => Math.random() - .5);
+    const fillChoices = {}; // qi → chosen bank item index (in bank array)
+
+    function rebuildFillPy() {
+      const wrap = document.getElementById('fillWrap');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      qs.forEach((q, qi) => {
+        const div = document.createElement('div');
+        div.className = 'fill-item';
+        div.id = `fill-${qi}`;
+        // Convert sentence parts to pinyin
+        const parts = q.s.split('___');
+        const sentPy = parts.map(p => hzToPyDisplay(p, pyMap));
+        const chosen = fillChoices[qi];
+        const slotHtml = chosen !== undefined
+          ? `<span class="fill-slot filled" data-qi="${qi}" onclick="clearFillSlot(${qi})" title="Nhấn để bỏ chọn"
+              style="display:inline-block;min-width:80px;padding:2px 14px;border-radius:8px;background:var(--accent2);color:#fff;font-weight:700;cursor:pointer;margin:0 4px">${bank[chosen].py}</span>`
+          : `<span class="fill-slot empty" data-qi="${qi}"
+              style="display:inline-block;min-width:80px;padding:2px 14px;border-radius:8px;border:2px dashed var(--accent2);color:var(--fg3);margin:0 4px;text-align:center">___</span>`;
+        let html = `<div class="fill-num">Câu ${qi+1}</div><div class="fill-sentence" style="font-family:'Be Vietnam Pro',sans-serif;font-size:1.1rem">`;
+        sentPy.forEach((p, i) => {
+          html += p;
+          if (i < sentPy.length - 1) html += slotHtml;
+        });
+        html += `</div><div class="fill-fb" id="fill-fb-${qi}"></div>`;
+        div.innerHTML = html;
+        wrap.appendChild(div);
+      });
+      // Bank
+      const bankEl = document.getElementById('fillBank');
+      if (bankEl) {
+        bankEl.innerHTML = '';
+        bank.forEach((item, bi) => {
+          const usedIn = Object.entries(fillChoices).find(([,v])=>v===bi);
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.style.cssText = `padding:8px 20px;border-radius:20px;border:2px solid var(--accent2);font-size:.95rem;font-weight:600;background:${usedIn?'var(--border)':'var(--surface2)'};color:${usedIn?'var(--fg3)':'var(--accent2)'};cursor:${usedIn?'default':'pointer'};transition:all .15s`;
+          btn.textContent = item.py;
+          btn.disabled = !!usedIn;
+          if (!usedIn) btn.onclick = () => {
+            // Find first empty slot
+            const emptyQi = qs.findIndex((_,qi2) => fillChoices[qi2] === undefined);
+            if (emptyQi === -1) return; // all filled
+            // Also try: if user clicked on specific slot (tracked via last click)
+            const target = window._lastFillSlotQi !== undefined ? window._lastFillSlotQi : emptyQi;
+            if (fillChoices[target] === undefined) {
+              fillChoices[target] = bi;
+              window._lastFillSlotQi = undefined;
+              rebuildFillPy();
+            }
+          };
+          bankEl.appendChild(btn);
+        });
+      }
+      // Click on empty slot to target it
+      document.querySelectorAll('.fill-slot.empty').forEach(el => {
+        el.addEventListener('click', () => {
+          window._lastFillSlotQi = parseInt(el.dataset.qi);
+          document.querySelectorAll('.fill-slot.empty').forEach(e => e.style.borderColor='var(--accent2)');
+          el.style.borderColor = 'var(--accent)';
+          el.style.background = 'var(--accent-light)';
+        });
+      });
+    }
+
+    window.clearFillSlot = (qi) => {
+      delete fillChoices[qi];
+      window._lastFillSlotQi = qi;
+      rebuildFillPy();
+    };
+
+    mc.innerHTML = `
+      <div class="fill-wrap" id="fillWrap"></div>
+      <div style="margin:16px 0 8px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--fg3)">📦 Ngân hàng từ — nhấn để điền vào ô trống</div>
+      <div id="fillBank" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="checkAllFillPy()">✅ Kiểm tra</button>
+        <button class="btn btn-sec" onclick="switchMode('fill')">🔄 Làm lại</button>
+      </div>
+    `;
+    rebuildFillPy();
+
+    window.checkAllFillPy = () => {
+      let anyWrong = false;
+      qs.forEach((q, qi) => {
+        const fb = document.getElementById(`fill-fb-${qi}`);
+        const chosen = fillChoices[qi];
+        if (chosen === undefined) {
+          if (fb) fb.innerHTML = '⚠️ Chưa điền';
+          anyWrong = true; return;
+        }
+        const correct = bank[chosen].hz === q.blank
+          || q.blank.split(/[\/\s]+/).some(a => bank[chosen].hz.trim() === a.trim());
+        if (fb) fb.innerHTML = correct ? '✅ Chính xác!'
+          : `❌ Đáp án đúng: <span style="color:var(--green);font-weight:700">${hzForcePy(q.blank, pyMap)}</span>`;
+        if (!correct) anyWrong = true;
+        recordResult(bai.id, `Fill-${qi}`, correct);
+      });
+      renderStatsStrip(bai);
+      buildSidebar();
+    };
+
+  } else {
+    // ── HÁN MODE: text input ──
+    mc.innerHTML = `<div class="fill-wrap" id="fillWrap"></div>
+      <div style="margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="checkAllFill()">✅ Kiểm tra tất cả</button>
+        <button class="btn btn-sec" onclick="switchMode('fill')">🔄 Làm lại</button>
+      </div>
+    `;
+    const wrap = document.getElementById('fillWrap');
+    qs.forEach((q, qi) => {
+      const div = document.createElement('div');
+      div.className = 'fill-item';
+      div.id = `fill-${qi}`;
+      const parts = q.s.split('___');
+      let html = `<div class="fill-num">Câu ${qi+1}</div><div class="fill-sentence">`;
+      parts.forEach((p, i) => {
+        html += p;
+        if (i < parts.length - 1) html += `<input class="fill-input" id="fill-inp-${qi}" placeholder="…" autocomplete="off" spellcheck="false">`;
+      });
+      html += `</div><div class="fill-fb" id="fill-fb-${qi}"></div>`;
+      div.innerHTML = html;
+      wrap.appendChild(div);
+    });
+
+    window.checkAllFill = () => {
+      qs.forEach((q, qi) => {
+        const inp = document.getElementById(`fill-inp-${qi}`);
+        if (!inp) return;
+        const val = inp.value.trim();
+        const ans = q.blank;
+        const pyAns = blankToPy(ans, pyMap);
+        const correct = val === ans
+          || ans.split(/[\/\s]+/).some(a => val === a.trim())
+          || normPy(val) === normPy(pyAns)
+          || pyAns.split(/[\/\s]+/).some(a => normPy(val) === normPy(a.trim()));
+        inp.classList.toggle('correct', correct);
+        inp.classList.toggle('wrong', !correct);
+        inp.disabled = true;
+        const fb = document.getElementById(`fill-fb-${qi}`);
+        if (fb) fb.innerHTML = correct ? '✅ Chính xác!'
+          : `❌ Đáp án: <span class="ans">${ans}</span> <span style="color:var(--accent2);font-size:.8rem">(${pyAns})</span>`;
+        recordResult(bai.id, `Fill-${qi}`, correct);
+      });
+      renderStatsStrip(bai);
+      buildSidebar();
+    };
+  }
+}
+
+/* ---- MATCHING ---- */
+function renderMatch(bai) {
+  const mc = document.getElementById('modeContent');
+  // Enrich match pairs with pinyin from vocab lookup
+  const pyMap = buildPyLookup(bai);
+  const charMap = getCharPyMap();
+  // Always compute py regardless of pinyinMode, so toggle works without re-render
+  function getWordPy(hz) {
+    if (pyMap[hz]) return pyMap[hz];
+    if (charMap[hz] && charMap[hz] !== null) return charMap[hz];
+    // greedy
+    let r = '', i = 0;
+    while (i < hz.length) {
+      const code = hz.charCodeAt(i);
+      if (code < 0x4e00 || code > 0x9fff) { r += hz[i]; i++; continue; }
+      if (i+1 < hz.length) {
+        const two = hz.slice(i,i+2);
+        if (pyMap[two]) { r += pyMap[two]+' '; i+=2; continue; }
+        if (charMap[two] && charMap[two]!==null) { r += charMap[two]+' '; i+=2; continue; }
+      }
+      const c = hz[i];
+      if (pyMap[c]) { r += pyMap[c]+' '; i++; continue; }
+      if (charMap[c] && charMap[c]!==null) { r += charMap[c]+' '; i++; continue; }
+      r += c; i++;
+    }
+    return r.trim() || hz;
+  }
+  const pairs = bai.match.map(p => ({
+    ...p,
+    py: p.py || getWordPy(p.hz)
+  }));
+  // shuffle right column
+  const left = pairs.map((p,i)=>({...p,idx:i}));
+  const right = [...pairs].sort(()=>Math.random()-.5).map((p,i)=>({...p,idx:i}));
+  matchState = { selLeft: null, selRight: null, matched: new Set(), rightOrder: right };
+
+  mc.innerHTML = `
+    <div class="match-wrap">
+      <p style="font-size:.82rem;color:var(--fg2);margin-bottom:12px">Nhấn một từ ở cột trái, rồi nhấn nghĩa tương ứng ở cột phải.</p>
+      <div class="match-cols" id="matchCols"></div>
+      <div class="match-score" id="matchScore">Đã ghép: 0 / ${pairs.length}</div>
+    </div>
+  `;
+
+  const renderMatchCols = () => {
+    const cols = document.getElementById('matchCols');
+    cols.innerHTML = '';
+    left.forEach((p, li) => {
+      const isMatched = matchState.matched.has(li);
+      const el = document.createElement('div');
+      el.className = `match-item${isMatched?' matched':''}${matchState.selLeft===li&&!isMatched?' selected':''}`;
+      el.innerHTML = pinyinMode
+        ? `<span style="color:var(--accent);font-weight:600">${p.py||p.hz}</span>`
+        : `<span class="match-hanzi">${p.hz}</span>`;
+      el.style.gridColumn = '1';
+      if (!isMatched) el.onclick = () => {
+        matchState.selLeft = matchState.selLeft === li ? null : li;
+        renderMatchCols(); tryMatch(pairs);
+      };
+      cols.appendChild(el);
+    });
+    right.forEach((p, ri) => {
+      const origIdx = left.findIndex(l => l.hz === p.hz);
+      const isMatched = matchState.matched.has(origIdx);
+      const el = document.createElement('div');
+      el.className = `match-item${isMatched?' matched':''}${matchState.selRight===ri&&!isMatched?' selected':''}`;
+      el.textContent = p.viet;
+      el.style.gridColumn = '2';
+      if (!isMatched) el.onclick = () => {
+        matchState.selRight = matchState.selRight === ri ? null : ri;
+        renderMatchCols(); tryMatch(pairs);
+      };
+      cols.appendChild(el);
+    });
+    document.getElementById('matchScore').textContent = `Đã ghép: ${matchState.matched.size} / ${pairs.length}`;
+  };
+
+  const tryMatch = (pairs) => {
+    if (matchState.selLeft === null || matchState.selRight === null) return;
+    const lp = left[matchState.selLeft];
+    const rp = right[matchState.selRight];
+    if (lp.hz === rp.hz) {
+      matchState.matched.add(matchState.selLeft);
+      recordResult(bai.id, lp.hz, true);
+      matchState.selLeft = null; matchState.selRight = null;
+      renderMatchCols();
+      if (matchState.matched.size === pairs.length) {
+        setTimeout(() => {
+          mc.innerHTML = `
+            <div class="complete-box">
+              <div class="complete-icon">🎊</div>
+              <div class="complete-title">Ghép cặp hoàn hảo!</div>
+              <div class="complete-sub">Bạn đã ghép đúng tất cả ${pairs.length} cặp từ!</div>
+              <button class="btn btn-primary" onclick="switchMode('match')" style="margin:4px">🔄 Làm lại</button>
+              <button class="btn btn-sec" onclick="switchMode('flash')" style="margin:4px">🃏 Flashcard</button>
+            </div>
+          `;
+          renderStatsStrip(bai);
+          buildSidebar();
+        }, 400);
+      }
+    } else {
+      recordResult(bai.id, lp.hz, false);
+      // flash wrong
+      const cols = document.getElementById('matchCols');
+      const items = cols.querySelectorAll('.match-item.selected');
+      items.forEach(el => { el.classList.add('wrong-flash'); setTimeout(()=>el.classList.remove('wrong-flash'), 350) });
+      setTimeout(() => {
+        matchState.selLeft = null; matchState.selRight = null;
+        renderMatchCols();
+        renderStatsStrip(bai);
+      }, 350);
+    }
+  };
+
+  window.tryMatch = tryMatch;
+  renderMatchCols();
+}
+
+/* ============================================================
+   TEACHER DASHBOARD
+   ============================================================ */
+/* Get all student names from localStorage hsk_prog_* keys */
+function getAllStudentData() {
+  const students = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      if (key.startsWith('hsk_prog_')) {
+        const name = key.replace('hsk_prog_', '') || '(Ẩn danh)';
+        try {
+          const data = JSON.parse(localStorage.getItem(key) || '{}');
+          students.push({ name, data, key });
+        } catch(e) {}
+      }
+    }
+  } catch(e) {}
+  // Sort by name
+  students.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+  return students;
+}
+
+function calcStudentStats(data) {
+  let totalSessions = 0, totalCorrect = 0, totalWrong = 0;
+  const allWrong = {};
+  BAI.forEach(b => {
+    const st = data[b.id] || {};
+    totalSessions += st.sessions || 0;
+    totalCorrect += st.correct || 0;
+    totalWrong += st.wrong || 0;
+    Object.entries(st.wrongWords || {}).forEach(([w, n]) => {
+      allWrong[w] = (allWrong[w] || 0) + n;
+    });
+  });
+  const acc = totalCorrect + totalWrong > 0 ? Math.round(totalCorrect / (totalCorrect + totalWrong) * 100) : null;
+  return { totalSessions, totalCorrect, totalWrong, acc, allWrong };
+}
+
+function showTeacherDash() {
+  showView('teacher');
+  const students = getAllStudentData();
+
+  // ── Aggregate across ALL students ──
+  let gSessions = 0, gCorrect = 0, gWrong = 0;
+  const gAllWrong = {};
+  students.forEach(({ data }) => {
+    const s = calcStudentStats(data);
+    gSessions += s.totalSessions; gCorrect += s.totalCorrect; gWrong += s.totalWrong;
+    Object.entries(s.allWrong).forEach(([w, n]) => { gAllWrong[w] = (gAllWrong[w] || 0) + n });
+  });
+  const gAcc = gCorrect + gWrong > 0 ? Math.round(gCorrect / (gCorrect + gWrong) * 100) : 0;
+
+  document.getElementById('dashOverview').innerHTML = `
+    <div class="dash-card"><div class="dash-card-num">${students.length}</div><div class="dash-card-lbl">Học sinh</div></div>
+    <div class="dash-card"><div class="dash-card-num">${gSessions}</div><div class="dash-card-lbl">Tổng lần ôn</div></div>
+    <div class="dash-card"><div class="dash-card-num">${gCorrect}</div><div class="dash-card-lbl">Đúng (tổng)</div></div>
+    <div class="dash-card"><div class="dash-card-num" style="color:var(--green)">${gAcc}%</div><div class="dash-card-lbl">Độ chính xác</div></div>
+  `;
+
+  // ── Per-student cards ──
+  let studentHtml = '';
+  if (students.length === 0) {
+    studentHtml = '<p style="color:var(--fg3);font-size:.88rem;padding:12px 0">Chưa có học sinh nào — hãy gửi link cho học sinh và yêu cầu các em nhập tên!</p>';
+  } else {
+    students.forEach(({ name, data, key }) => {
+      const { totalSessions, acc, allWrong } = calcStudentStats(data);
+      const accColor = acc === null ? 'var(--fg3)' : acc >= 80 ? 'var(--green)' : acc >= 50 ? 'var(--gold)' : 'var(--accent)';
+      const accText = acc === null ? '—' : acc + '%';
+      const baiRows = BAI.map(b => {
+        const st = data[b.id] || {};
+        const total = (st.correct||0) + (st.wrong||0);
+        const pct = total > 0 ? Math.round(st.correct / total * 100) : 0;
+        const c = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--gold)' : 'var(--accent)';
+        return `<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.82rem">
+          <span style="font-weight:700;min-width:48px">${b.title}</span>
+          <span style="flex:1;color:var(--fg2);font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${b.topic}</span>
+          <span style="color:var(--fg3);font-variant-numeric:tabular-nums;font-size:.75rem">${st.sessions||0}×</span>
+          <div style="width:80px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;flex-shrink:0">
+            <div style="height:100%;width:${pct}%;background:${c};border-radius:3px"></div>
+          </div>
+          <span style="font-weight:700;color:${c};min-width:32px;text-align:right;font-variant-numeric:tabular-nums">${total>0?pct+'%':'—'}</span>
+        </div>`;
+      }).join('');
+
+      const topWrong = Object.entries(allWrong).sort((a,b)=>b[1]-a[1]).slice(0,5)
+        .map(([w,n])=>`<span style="background:var(--accent-light);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.8rem;font-family:'Noto Sans SC',sans-serif">${w} ×${n}</span>`).join(' ');
+
+      studentHtml += `
+        <div class="dash-section" style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+            <h3 style="margin:0">👤 ${name}</h3>
+            <span style="font-size:.82rem;color:var(--fg2)">${totalSessions} lần ôn</span>
+            <span style="font-weight:700;color:${accColor};font-size:.88rem">${accText} chính xác</span>
+            <button class="btn btn-sec" style="margin-left:auto;font-size:.72rem;padding:3px 10px"
+              onclick="if(confirm('Xóa dữ liệu của ${name}?')){localStorage.removeItem('${key}');showTeacherDash();buildSidebar()}">🗑️</button>
+          </div>
+          ${baiRows}
+          ${topWrong ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:5px"><span style="font-size:.75rem;color:var(--fg3);margin-right:4px">Từ hay sai:</span>${topWrong}</div>` : ''}
+        </div>`;
+    });
+  }
+
+  // ── Aggregate weak words ──
+  const sorted = Object.entries(gAllWrong).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const maxErr = sorted[0]?.[1] || 1;
+  const weakHtml = sorted.length === 0
+    ? '<p style="color:var(--fg3);font-size:.88rem">Chưa có dữ liệu</p>'
+    : sorted.map(([w, n]) => `
+        <div class="weak-word">
+          <span class="weak-hanzi">${w}</span>
+          <div class="weak-bar-wrap"><div class="weak-bar" style="width:${Math.round(n/maxErr*100)}%"></div></div>
+          <span class="weak-pct">${n} lần</span>
+        </div>`).join('');
+
+  document.getElementById('dashDetails').innerHTML = `
+    <div class="dash-section">
+      <h3>Tiến độ học sinh</h3>
+      ${studentHtml}
+    </div>
+    <div class="dash-section" style="margin-top:28px">
+      <h3>Từ sai nhiều nhất — tổng hợp (Top 10)</h3>
+      ${weakHtml}
+    </div>
+    <div class="dash-section" style="margin-top:28px">
+      <h3>Thao tác</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="exportData()">📥 Xuất JSON</button>
+        <button class="btn btn-sec" onclick="role='student';showView('welcome');buildSidebar()">← Về trang học sinh</button>
+      </div>
+    </div>
+  `;
+}
+
+function exportData() {
+  const all = {};
+  getAllStudentData().forEach(({ name, data }) => { all[name] = data });
+  const data = Object.keys(all).length > 0 ? all : getProgress();
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], {type:'application/json'});
+  // Create a copy-to-clipboard approach since download links are inert
+  const area = document.createElement('textarea');
+  area.value = json;
+  area.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;height:200px;z-index:999;font-size:12px;border-radius:8px;padding:12px;background:var(--surface);color:var(--fg);border:1.5px solid var(--border)';
+  area.setAttribute('readonly','');
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand('copy');
+  area.placeholder = '(Đã copy vào clipboard — đóng lại bằng cách nhấn ngoài vùng này)';
+  area.addEventListener('blur', () => area.remove());
+  area.focus();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+buildSidebar();
+showView('welcome');
+initPinyinMode();
+updateBadge();
+
+// Show name modal on first visit
+if (!getStudentName()) {
+  setTimeout(() => {
+    document.getElementById('nameModal').classList.remove('hidden');
+    const inp = document.getElementById('nameInput');
+    if (inp) inp.focus();
+  }, 300);
+}
+
+// Allow Enter key on name input
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !document.getElementById('nameModal').classList.contains('hidden')) {
+    saveName();
+  }
+});
+</script>
